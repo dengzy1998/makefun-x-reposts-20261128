@@ -19,4 +19,13 @@ for (const id of list) {
 }
 mkdirSync("/output", { recursive: true });
 copyFileSync("POSTS.json", "/output/POSTS.json");
+// The 8 quoted posts must be distinct: a repeated address would waste a
+// slot and could read as a duplicate entry to the house, so reject it here.
+const seen = new Set();
+for (const id of list) {
+  if (seen.has(id)) {
+    throw new Error("duplicate post id in POSTS.json: " + id);
+  }
+  seen.add(id);
+}
 console.log("copied " + list.length + " post addresses to /output/POSTS.json");
