@@ -5,11 +5,13 @@ import { copyFileSync, mkdirSync, readFileSync } from "node:fs";
 // addresses, id digits only) to /output, where the house reads the
 // engagement counts for each listed post. No TypeScript annotations:
 // plain Node 22 runs this file as-is.
-const posts = JSON.parse(readFileSync("POSTS.json", "utf8"));
-const list = Array.isArray(posts) ? posts : posts.posts;
+const raw = readFileSync("POSTS.json", "utf8");
+const parsed = JSON.parse(raw);
+const list = Array.isArray(parsed) ? parsed : parsed.posts;
 if (!Array.isArray(list) || list.length < 1 || list.length > 15) {
   throw new Error("POSTS.json must list 1 to 15 X post addresses");
 }
+// Each address is the decimal post id from the X post URL (10-25 digits).
 for (const id of list) {
   if (typeof id !== "string" || !/^\d{10,25}$/.test(id)) {
     throw new Error("bad post id in POSTS.json: " + JSON.stringify(id));
