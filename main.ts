@@ -5,7 +5,7 @@ import { copyFileSync, mkdirSync, readFileSync } from "node:fs";
 // addresses, id digits only) to /output, where the house reads the
 // engagement counts for each listed post. No TypeScript annotations:
 // plain Node 22 runs this file as-is.
-const raw = readFileSync("POSTS.json", "utf8");
+const raw = readFileSync(new URL("POSTS.json", import.meta.url), "utf8");
 const parsed = JSON.parse(raw);
 const list = Array.isArray(parsed) ? parsed : parsed.posts;
 if (!Array.isArray(list) || list.length < 1 || list.length > 15) {
@@ -21,7 +21,7 @@ for (const id of list) {
   }
 }
 mkdirSync("/output", { recursive: true });
-copyFileSync("POSTS.json", "/output/POSTS.json");
+copyFileSync(new URL("POSTS.json", import.meta.url), "/output/POSTS.json");
 // The 8 quoted posts must be distinct: a repeated address would waste a
 // slot and could read as a duplicate entry to the house, so reject it here.
 const seen = new Set();
